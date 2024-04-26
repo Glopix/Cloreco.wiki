@@ -1,6 +1,6 @@
 # Setup Instructions
 
-## Prerequisites
+## 0. Prerequisites
 ### Software
 - Linux (AMD64) based operating system
 - Ensure Docker and Docker Compose are installed on your system. If not, follow the installation guides for [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/).
