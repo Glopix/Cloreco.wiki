@@ -1,8 +1,8 @@
 
-- [[Home]]
+[[Home]]
 
-## Installation
-- [[Setup]]
+# Installation
+[[Setup]]
 
-## Usage
-- [[Add new codeclone detector tools]]]
+# Usage
+[[Add new codeclone detector tools]]]
