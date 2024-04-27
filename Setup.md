@@ -1,16 +1,15 @@
-# Setup Instructions
 
-## 0. Prerequisites
-### Software
+# 0. Prerequisites
+## Software
 - Linux (AMD64) based operating system
 - Ensure Docker and Docker Compose are installed on your system. If not, follow the installation guides for [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/).
 - Ensure you have the necessary permissions to run Docker and Docker Compose.
-### Hardware (minimum)
+## Hardware (minimum)
 - 16 GB RAM
 - 50 GB free storage space (for images and run/result data)
  
 
-## 1. docker-compose.yml file
+# 1. docker-compose.yml file
 
 - Create a new Docker Compose file (`docker-compose.yml`).
 - Copy the following content into your `docker-compose.yml` file:  
@@ -59,7 +58,7 @@
     cloneDetection-data:
   ```
 
-## 2. Environment Variables
+# 2. Environment Variables
 These environment variables are only required if you want to upload new clone detector images to a registry that you have created via the web platform.  
 
 ### Do you want to want to create clone detector images via the web platform and upload them to your own image/package registry?
@@ -105,7 +104,7 @@ If you **want** to create new clone detector images via the web platform AND wan
   PUSH_CREATED_IMAGES_TO_CONTAINER_REGISTRY: True
   ```
 
-## 3. Starting the Services
+# 3. Starting the Services
 - Open a terminal and navigate to the directory containing your `docker-compose.yml`.
 - Run the following command to start the services:  
 
@@ -119,7 +118,7 @@ If no errors are displayed, you can stop the service with 'Ctrl+C' and restart i
   ```
   This runs the services in detached mode, allowing them to run in the background.
 
-## 4. Access the Web Platform
+# 4. Access the Web Platform
 Once the services are running, you can access the web platform via your server's/computer's IP address and port 5000:  
     
 ```
@@ -130,8 +129,8 @@ For example, if your server's IP address is 192.168.1.10, you can access the pla
   
 (The port can be changed by modifing the `ports` value of the `web` service)
 
-## Further optional steps
-### Use a Reverse Proxy
+# Further optional steps
+## Use a Reverse Proxy
 Consider using a reverse proxy like NGINX, Caddy or Traefik to improve security and scalability.
 It allows you to expose the application on standard HTTP/HTTPS ports (like 80 and 443).  
 However, please note that the platform is not intended to be publicly accessible (via the internet). Without authentication, anyone could abuse your resources (computing resources, storage).
