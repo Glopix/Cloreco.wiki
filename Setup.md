@@ -20,9 +20,6 @@
     redis:
       image: redis
       restart: unless-stopped
-      environment:
-      # increased pubsub buffer to prevent error "[...] scheduled to be closed ASAP for overcoming of output buffer limits"
-        - REDIS_ARGS="--client-output-buffer-limit pubsub 64mb 32mb 120"
 
     web:
       image: ghcr.io/glopix/abcd/abcd-frontend
@@ -41,14 +38,11 @@
       depends_on:
         - redis
       environment:
-        CONTAINER_REGISTRY_URL: ghcr.io
-        # registry url with repo
-        CONTAINER_REGISTRY_REPOSITORY: ghcr.io/glopix/abcd-images
         # run pull for all images of clone detector tools and benchmarks at startup? (default: true)
         UPDATE_IMAGES_ON_STARTUP: True
 
         # push new images ( created via 'add new Tool' web page) to the container registry?
-        PUSH_CREATED_IMAGES_TO_CONTAINER_REGISTRY: True
+        PUSH_CREATED_IMAGES_TO_CONTAINER_REGISTRY: False
       env_file:
         # container registry credentials
         - .env
@@ -65,13 +59,50 @@
     cloneDetection-data:
   ```
 
-## 2. Environment Variables (optional, only required if you want to upload new clone detector images to a registry)
-- Create a '.env' file for environment variables. This file contains sensitive information: the container registry credentials
-- This file needs to contain the following keys:  
+## 2. Environment Variables
+These environment variables are only required if you want to upload new clone detector images to a registry that you have created via the web platform.  
+
+### Do you want to want to create clone detector images via the web platform and upload them to your own image/package registry?
+
+### No
+If you do **not** want to create clone detector images via the web platform or if you want to create clone detector images but do **not** want to upload them, you can:
+- Create a empty `.env` file (without content or only whitespaces/newlines)  
+  
+or  
+  
+- remove this key in your `docker-compose.yml` file from step 1.
   ```
+  env_file:
+    # container registry credentials
+    - .env
+  ```  
+
+  
+
+### Yes
+If you **want** to create new clone detector images via the web platform AND want to upload them:
+- Create a `.env` file for environment variables. This file contains sensitive information: the container registry credentials
+- This file needs to contain the following keys:  
+ 
+  ```
+  # base registry url
+  CONTAINER_REGISTRY_URL: git.example.com:5050
+  # registry url with repo
+  CONTAINER_REGISTRY_REPOSITORY: git.example.com:5050/myAccount/myRepo
+
   # login credentials for the container registry, where the container images are/will be stored
-  CONTAINER_REGISTRY_LOGIN_USERNAME: myUsername 
+  CONTAINER_REGISTRY_LOGIN_USERNAME: myAccount
   CONTAINER_REGISTRY_LOGIN_PASSWORD_TOKEN: xxxxxxxxXXXXXXXXXxxxx
+  ```
+  (This is also need if you want to access clone detector images from a private image/package registry.)
+
+- edit your `docker-compose.yml` file from step 1 and change this line:
+  ```
+  PUSH_CREATED_IMAGES_TO_CONTAINER_REGISTRY: False
+  ```
+  to 
+  ```
+  PUSH_CREATED_IMAGES_TO_CONTAINER_REGISTRY: True
   ```
 
 ## 3. Starting the Services
