@@ -42,9 +42,9 @@
 
         # push new images ( created via 'add new Tool' web page) to the container registry?
         PUSH_CREATED_IMAGES_TO_CONTAINER_REGISTRY: False
-      env_file:
-        # container registry credentials
-        - .env
+      #env_file:
+      #   container registry credentials
+      #  - .env
       volumes:
       # data directory
         - ./data/:/app/data/
@@ -56,29 +56,15 @@
 
   volumes:
     cloneDetection-data:
+
   ```
 
-# 2. Environment Variables
+# 2. Environment Variables for image upload (optional)
 These environment variables are only required if you want to upload new clone detector images to a registry that you have created via the web platform.  
 
-### Do you want to want to create clone detector images via the web platform and upload them to your own image/package registry?
-
-### No
-If you do **not** want to create clone detector images via the web platform or if you want to create clone detector images but do **not** want to upload them, you can:
-- Create a empty `.env` file (without content or only whitespaces/newlines)  
-  
-or  
-  
-- remove this key in your `docker-compose.yml` file from step 1.
-  ```
-  env_file:
-    # container registry credentials
-    - .env
-  ```  
+If you do **not** want to create clone detector images via the web platform or if you want to create clone detector images but do **not** want to upload them, you can go to the next step.
 
   
-
-### Yes
 If you **want** to create new clone detector images via the web platform AND want to upload them:
 - Create a `.env` file for environment variables. This file contains sensitive information: the container registry credentials
 - This file needs to contain the following keys:  
@@ -103,6 +89,19 @@ If you **want** to create new clone detector images via the web platform AND wan
   ```
   PUSH_CREATED_IMAGES_TO_CONTAINER_REGISTRY: True
   ```
+- edit your `docker-compose.yml` file from step 1 and uncomment these lines:
+  ```
+  #env_file:
+  #   container registry credentials
+  #  - .env
+  ```
+  to  
+  ```
+  #env_file:
+  #   container registry credentials
+  #  - .env
+  ```
+
 
 # 3. Starting the Services
 - Open a terminal and navigate to the directory containing your `docker-compose.yml`.
