@@ -43,7 +43,7 @@
         # push new images ( created via 'add new Tool' web page) to the container registry?
         PUSH_CREATED_IMAGES_TO_CONTAINER_REGISTRY: False
       #env_file:
-      #   container registry credentials
+        # container registry credentials
       #  - .env
       volumes:
       # data directory
@@ -91,15 +91,15 @@ If you **want** to create new clone detector images via the web platform AND wan
   ```
 - edit your `docker-compose.yml` file from step 1 and uncomment these lines:
   ```
-  #env_file:
-  #   container registry credentials
-  #  - .env
+      #env_file:
+        # container registry credentials
+      #  - .env
   ```
   to  
   ```
-  #env_file:
-  #   container registry credentials
-  #  - .env
+      env_file:
+        # container registry credentials
+        - .env
   ```
 
 
