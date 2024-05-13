@@ -22,9 +22,10 @@ Example: [Dockerfile for NiCad](https://github.com/Glopix/abcd/blob/main/images/
 Your git repository needs to be **publicly** accessible!
 
 ### 1. Deploy code clone detector tool to a publicly accessible git repository.
+- Add all files needed to compile and run the clone detector tool
 - Create an installation script and store it in the main directory of the repository as `install.sh`.
   This bash script is executed once when installing the tool and should include the installation of all dependencies and the tool itself.
-- Create runner script and store it in the main directory of the repository as `runner.sh`.
+- Create a runner script and store it in the main directory of the repository as `runner.sh`.
   [more about runner.sh here](#runner-script-runnersh)
 - optional:
   Create a `startup.sh` script and store it in the main directory of the repository as `startup.sh`.
