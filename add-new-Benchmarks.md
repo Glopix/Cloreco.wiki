@@ -2,7 +2,8 @@ To add further benchmarks and benchmark frameworks to the platform, these must a
 
 It is currently not possible to do this process via the platform's web interface. The necessary steps are therefore explained below.
 For a better understanding, the implementations from the [bechmarks repo directory](https://github.com/Glopix/Cloreco/tree/main/benchmarks) can also be referred to. Depending on the benchmark, parts of this could also be adopted for other benchmark.  
- 
+
+## 1. Prepare the benchmark dataset
 To ensure that the benchmark meets the requirements of the Cloreco platform, the following steps are necessary:
 
 - Create a directory that contains all files required for execution and during benchmarking. As an example, this directory is now referred to as `benchmarkDir`.
@@ -85,5 +86,27 @@ This means:
   This script can be used by the benchmark image creator (you) to perform benchmark specific initialisation tasks,  
   (e.g. the execution of the `init` and `registerTool` commands for BigCloneEval, like in the [benchmarkStartup.sh script for BigCloneEval](../blob/main/images/_big-clone-eval-base/commands/benchmarkStartup.sh))  
   
+## 2. Image creation
+After the benchmark files have been prepared and the benchmark programs (`detectClones`, `importClones`, `evaluateTool`) from the previously mentioned steps have been added, an image must be created.
 
+To achieve the smallest possible image size, the 'busybox' image is used as the base image in the following steps. This image has a very small disk space requirement of less than 5MB. Alternatively, any other image can be chosen as the base image, as the image only serves to store the files of the benchmark.
+
+```dockerfile
+FROM busybox
+
+WORKDIR /cloneDetection/benchmark/
+ADD benchmarkDir/* /cloneDetection/benchmark/
+
+RUN chmod +x /cloneDetection/benchmark/commands/*
+# short sleep, so all benchmark files can be copied 
+# to the volume and the container exits shortly after
+ENTRYPOINT [ "/bin/sleep", "1" ]
+```
+
+In this Dockerfile:
+- The `busybox` image is set as the base image (`FROM busybox`),
+- The contents of the benchmark directory (`benchmarkDir`) are copied to the directory `/cloneDetection/benchmark/` within the image,
+- The `sleep` program is set as the entry point (`ENTRYPOINT [ "/bin/sleep", "1" ]`).
+
+This ensures that the container starts successfully and terminates successfully after a short time (one second). The copying process of the benchmark directory to the shared volume happens automatically just before the container starts and is thus unaffected by the short runtime of the container.
 
