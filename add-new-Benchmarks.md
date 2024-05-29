@@ -47,7 +47,7 @@ This means:
     The ID of the clone detector is passed as the `--tool` parameter.  
 
     Other parameters can be implemented and used as required to define your own configuration options. 
-    For example, a `--min-lines` parameter could be created to specify the minimum number of lines an identified clone pair must contain in the source code in order to be considered for evaluation. These configuration options are relevant again later for the creation of the `.benchmark` file.  
+    For example, a `--min-lines` parameter could be created to specify the minimum number of lines an identified clone pair must contain in the source code in order to be considered for evaluation. These configuration options are relevant again later for the creation of the `.benchmark` file. (step 3) 
 
     The logic for evaluating whether and which imported clone pairs from the CSV file identified by the clone detector are actually clones and which clone type they belong to must be designed according to the benchmark, the content of the benchmark or source code files and their directory structure. 
     Examples of this can again be found in the [bechmarks repo directory](https://github.com/Glopix/Cloreco/tree/main/benchmarks)
@@ -110,3 +110,35 @@ In this Dockerfile:
 
 This ensures that the container starts successfully and terminates successfully after a short time (one second). The copying process of the benchmark directory to the shared volume happens automatically just before the container starts and is thus unaffected by the short runtime of the container.
 
+## 3. Add the image to the platform
+As the final step, the image of the benchmark framework must be added to the platform. To do this, an appropriate benchmark framework configuration file must be created in the ‘benchmarks’ directory. This directory is created as a mount point on the host computer during the installation of the platform under <installation directory>/data/cloneDetection/benchmarks/. The <installation directory> corresponds to the directory where the 'docker-compose.yml' file was created during the installation.
+
+The benchmark framework configuration file to be created must have a '.benchmark' file suffix and the following structure:
+
+```properties 
+[general]
+pretty_name = <Benchmark-Name>
+
+[container]
+image = <registry.com/user/Benchmark-Image>
+benchmark_path = </cloneDetection/benchmark/>
+
+[detectClones-defaults]
+benchmark-parts = <all>
+
+[detectClones-descriptions]
+benchmark-parts = <Description for the --benchmark-parts Parameter of detectClones>
+
+[evaluateTool-defaults]
+<parameter1 = value1>
+<parameter2 = value2>
+
+[evaluateTool-descriptions]
+<parameter1 = Description for the --parameter1 Parameter of evaluateTool>
+<parameter2 = Description for the –parameter2 Parameter of evaluateTool>
+```
+
+The lines or values marked with '<' and '>' must be adapted according to the benchmark. The `[detectClones-…]` and `[evaluateTool-…]` sections determine the default values and descriptions of the parameters and configuration options for the `detectClones` and `evaluateTool` programs of the benchmark. 
+These must match the parameter identifiers of the implemented `detectClones` and `evaluateTool` programs.
+
+During the next access to the web interface, all configuration files will be read, and the new benchmark framework will be displayed on the "Run" page.
