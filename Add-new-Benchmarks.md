@@ -111,9 +111,11 @@ In this Dockerfile:
 This ensures that the container starts successfully and terminates successfully after a short time (one second). The copying process of the benchmark directory to the shared volume happens automatically just before the container starts and is thus unaffected by the short runtime of the container.
 
 ## 3. Add the image to the platform
-As the final step, the image of the benchmark framework must be added to the platform. To do this, an appropriate benchmark framework configuration file must be created in the ‘benchmarks’ directory. This directory is created as a mount point on the host computer during the installation of the platform under <installation directory>/data/cloneDetection/benchmarks/. The <installation directory> corresponds to the directory where the 'docker-compose.yml' file was created during the installation.
+As the final step, the image of the benchmark framework must be added to the platform.  
 
-The benchmark framework configuration file to be created must have a '.benchmark' file suffix and the following structure:
+To do this, an appropriate benchmark configuration file must be created in the `benchmarks` directory. This directory is created as a mount point on your machine during the installation of the platform under `<installation directory>/data/cloneDetection/benchmarks/`. The `<installation directory>` corresponds to the directory where the `docker-compose.yml` file was created during the installation.
+
+The benchmark framework configuration file to be created must have a `.benchmark` file suffix and the following structure:
 
 ```properties 
 [general]
