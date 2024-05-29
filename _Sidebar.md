@@ -5,5 +5,5 @@
 [[Setup]]
 
 # Usage
-[[Add new codeclone detector tools]]
+[[Add new codeclone detector tools]]  
 [[Add new benchmarks]]
