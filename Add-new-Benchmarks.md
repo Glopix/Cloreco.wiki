@@ -1,4 +1,4 @@
-To add further benchmarks and benchmark frameworks to the platform, these must also be containerised. It is also necessary to create corresponding <benchmark>.benchmark files in the `benchmarks` directory.  
+To add further benchmarks to the platform, these must also be containerised. It is also necessary to create corresponding `<benchmark>.benchmark` files in the `benchmarks` directory.  
 
 It is currently not possible to do this process via the platform's web interface. The necessary steps are therefore explained below.
 For a better understanding, the implementations from the [bechmarks repo directory](https://github.com/Glopix/Cloreco/tree/main/benchmarks) can also be referred to. Depending on the benchmark, parts of this could also be adopted for other benchmark.  
