@@ -21,7 +21,7 @@
       restart: unless-stopped
 
     web:
-      image: ghcr.io/glopix/abcd/abcd-frontend
+      image: ghcr.io/glopix/cloreco/cloreco-frontend
       restart: unless-stopped
       depends_on:
         - redis
@@ -32,7 +32,7 @@
         - 5000:5000
 
     celery:
-      image: ghcr.io/glopix/abcd/abcd-backend
+      image: ghcr.io/glopix/cloreco/cloreco-backend
       restart: unless-stopped
       depends_on:
         - redis
