@@ -12,14 +12,14 @@ To ensure that the benchmark meets the requirements of the Cloreco platform, the
 These programmes should serve the same purpose as their [equivalents in BigCloneEval](https://github.com/jeffsvajlenko/BigCloneEval?tab=readme-ov-file#detectclones). 
 This means:  
 
-  - `detectClones` executes the runner script (passed as the value of the `--tool-runner` parameter), 
+  - `detectClones` executes the runner script (passed as the value of the `--tool-runner` option), 
     which executes the clone detector tool on all parts of the benchmark. 
-    The output of the runner script must be saved in a file (passed as the value of the `--output` parameter). 
-    In the case of `detectClones`, at least the same parameters as for the [BigCloneEval version of `detectClones`](https://github.com/jeffsvajlenko/BigCloneEval?tab=readme-ov-file#detectclones) must be supported and the `benchmark parts` parameter must also be implemented. 
-    This must be able to be set with `--benchmark-parts`. This parameter should be used to control which parts of the benchmark are to be used.
+    The output of the runner script must be saved in a file (passed as the value of the `--output` option). 
+    In the case of `detectClones`, at least the same options as for the [BigCloneEval version of `detectClones`](https://github.com/jeffsvajlenko/BigCloneEval?tab=readme-ov-file#detectclones) must be supported and the `benchmark parts` option must also be implemented. 
+    This must be able to be set with `--benchmark-parts`. This option should be used to control which parts of the benchmark are to be used.
   - `importClones` should import the clone pairs from the output file of the previous step into the benchmark. 
     These clone pairs are the source code sections that were identified as clones by the clone detector tool. 
-    The file path of this CSV file is passed to `importClones` within the `--clones` parameter, as well as the ID of the clone detector as the `--tool` parameter. 
+    The file path of this CSV file is passed to `importClones` within the `--clones` option, as well as the ID of the clone detector as the `--tool` option. 
     The CSV file consists of the following formatted lines:
     ```
     c1_directory, c1_filename, c1_startline, c1_endline, c2_directory, c2_filename, c2_startline, c2_endline
@@ -30,7 +30,7 @@ This means:
     If the benchmark does not contain a database or similar data structure for evaluation, `importClones` can also be realised as an `empty` program, i.e. without an actual purpose.  
     (e.g.: [importClones implementation from GPTCloneBench](../blob/main/benchmarks/gpt-clone-bench/commands/importClones))
   - `evaluateTool` determines the recall and optionally the precision of the clone detector on the basis of the previously imported clone pairs. 
-    The passed parameter `--output` contains the file path of the output file, which is to be created by `evaluateTool` with at least the following content:
+    The passed option `--output` contains the file path of the output file, which is to be created by `evaluateTool` with at least the following content:
     ```
     -- Tool --
     Tool: 1 - <clone detector name>
@@ -44,16 +44,16 @@ This means:
       Type-<name of the clone type>: <number of detected clones of this clone type> / <total number of clones of this clone type> = <recall>
     ```
     The <clone detector name> can be read from the value of the environment variable `CLONE_DETECTOR_TOOL_NAME`. 
-    The ID of the clone detector is passed as the `--tool` parameter.  
+    The ID of the clone detector is passed as the `--tool` option.  
 
-    Other parameters can be implemented and used as required to define your own configuration options. 
-    For example, a `--min-lines` parameter could be created to specify the minimum number of lines an identified clone pair must contain in the source code in order to be considered for evaluation. These configuration options are relevant again later for the creation of the `.benchmark` file. (step 3) 
+    Other options can be implemented and used as required to define your own configuration options. 
+    For example, a `--min-lines` option could be created to specify the minimum number of lines an identified clone pair must contain in the source code in order to be considered for evaluation. These configuration options are relevant again later for the creation of the `.benchmark` file. (step 3) 
 
     The logic for evaluating whether and which imported clone pairs from the CSV file identified by the clone detector are actually clones and which clone type they belong to must be designed according to the benchmark, the content of the benchmark or source code files and their directory structure. 
     Examples of this can again be found in the [bechmarks repo directory](https://github.com/Glopix/Cloreco/tree/main/benchmarks)
 
 - Provide the benchmark files containing the clones in a dataset directory, e.g. `benchmarkDir/dataset`. 
-  This benchmark dataset directory must have one or more subdirectories, which represent subsets of the dataset and can be selected during the execution of `detectClones` using the `--benchmark-parts` parameter. For easier selection, it is recommended that these subdirectories are numbered and named.  
+  This benchmark dataset directory must have one or more subdirectories, which represent subsets of the dataset and can be selected during the execution of `detectClones` using the `--benchmark-parts` option. For easier selection, it is recommended that these subdirectories are numbered and named.  
   One or more subdirectories must exist in these directories, in each of which the source code files with clones are stored. An example of a possible, complete directory of a benchmark framework is illustrated in the following figure:  
   ```
   /cloneDetection/benchmark/
@@ -132,15 +132,15 @@ benchmark_path = </cloneDetection/benchmark/>
 benchmark-parts = <all>
 
 [detectClones-descriptions]
-benchmark-parts = <Description for the --benchmark-parts Parameter of detectClones>
+benchmark-parts = <Description for the --benchmark-parts option of detectClones>
 
 [evaluateTool-defaults]
-<parameter1 = value1>
-<parameter2 = value2>
+<option1 = value1>
+<option2 = value2>
 
 [evaluateTool-descriptions]
-<parameter1 = Description for the --parameter1 Parameter of evaluateTool>
-<parameter2 = Description for the –parameter2 Parameter of evaluateTool>
+<option1 = Description for the --option1 option of evaluateTool>
+<option2 = Description for the –option2 option of evaluateTool>
 ```
 
 The lines or values marked with '<' and '>' must be adapted according to the benchmark. The `[detectClones-…]` and `[evaluateTool-…]` sections determine the default values and descriptions of the arguments and configuration options for the `detectClones` and `evaluateTool` programs of the benchmark. 
