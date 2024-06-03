@@ -3,7 +3,7 @@ You can add already containerised codeclone detector tools to the platform or cl
 # Variant A: Add an already containerised codeclone detector tool
 ### 1. image build:  
 
-Example: [Dockerfile for NiCad](https://github.com/Glopix/abcd/blob/main/images/nicad/Dockerfile)  
+Example: [Dockerfile for NiCad](../blob/main/images/nicad/Dockerfile)  
 - Create a image with the provided base image as basis (e.g. `FROM detector-tool-base:ubuntu22.04-jdk17`)
 - Install the clone detector tool in this image
 - Create a runner script and copy it into the image  
@@ -38,7 +38,7 @@ Fill out the form under 'Run' -> 'add new tool' -> "Git Repo".
 
 # Additional information
 ## Runner Script (runner.sh)
-Example: [Runner script for NiCad](https://github.com/Glopix/abcd/blob/main/images/nicad/nicadRunner.sh)  
+Example: [Runner script for NiCad](../blob/main/images/nicad/nicadRunner.sh)  
 - The first argument that is passed to the script is the directory in which the clone benchmark files are located. This argument must be read accordingly and the clone detector needs to be executed on this directory/files in this directory. 
 - In this script, the codeclone detector tool is to be executed. Only the clones found should be output to stdout, as specified by BigCloneEval, i.e. in the format: `directory_A,file_A,start_line_A,end_line_A,directory_B,file_B,start_line_B,end_line_B`.
 - It should be checked whether the environment variable `$LOGGING_VERBOSE` is set. If so, all stderr output should be redirected to `$LOGGING_VERBOSE` (`command >> $LOGGING_VERBOSE`).
