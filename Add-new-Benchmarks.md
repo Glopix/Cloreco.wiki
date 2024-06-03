@@ -1,7 +1,7 @@
 To add further benchmarks to the platform, these must also be containerised. It is also necessary to create corresponding `<benchmark>.benchmark` files in the `benchmarks` directory.  
 
 It is currently not possible to do this process via the platform's web interface. The necessary steps are therefore explained below.
-For a better understanding, the implementations from the [bechmarks repo directory](https://github.com/Glopix/Cloreco/tree/main/benchmarks) can also be referred to. Depending on the benchmark, parts of this could also be adopted for other benchmark.  
+For a better understanding, the implementations from the [bechmarks repo directory](../tree/main/benchmarks) can also be referred to. Depending on the benchmark, parts of this could also be adopted for other benchmark.  
 
 ## 1. Prepare the benchmark dataset
 To ensure that the benchmark meets the requirements of the Cloreco platform, the following steps are necessary:
@@ -50,7 +50,7 @@ This means:
     For example, a `--min-lines` option could be created to specify the minimum number of lines an identified clone pair must contain in the source code in order to be considered for evaluation. These configuration options are relevant again later for the creation of the `.benchmark` file. (step 3) 
 
     The logic for evaluating whether and which imported clone pairs from the CSV file identified by the clone detector are actually clones and which clone type they belong to must be designed according to the benchmark, the content of the benchmark or source code files and their directory structure. 
-    Examples of this can again be found in the [bechmarks repo directory](https://github.com/Glopix/Cloreco/tree/main/benchmarks)
+    Examples of this can again be found in the [bechmarks repo directory](../tree/main/benchmarks)
 
 - Provide the benchmark files containing the clones in a dataset directory, e.g. `benchmarkDir/dataset`. 
   This benchmark dataset directory must have one or more subdirectories, which represent subsets of the dataset and can be selected during the execution of `detectClones` using the `--benchmark-parts` option. For easier selection, it is recommended that these subdirectories are numbered and named.  
