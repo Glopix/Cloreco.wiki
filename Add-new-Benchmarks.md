@@ -28,7 +28,7 @@ This means:
     Start and end lines refer to the lines in the source code of the benchmark)  
 
     If the benchmark does not contain a database or similar data structure for evaluation, `importClones` can also be realised as an `empty` program, i.e. without an actual purpose.  
-    (e.g.: [importClones implementation from GPTCloneBench](https://github.com/Glopix/Cloreco/blob/main/benchmarks/gpt-clone-bench/commands/importClones))
+    (e.g.: [importClones implementation from GPTCloneBench](../blob/main/benchmarks/gpt-clone-bench/commands/importClones))
   - `evaluateTool` determines the recall and optionally the precision of the clone detector on the basis of the previously imported clone pairs. 
     The passed parameter `--output` contains the file path of the output file, which is to be created by `evaluateTool` with at least the following content:
     ```
@@ -143,7 +143,8 @@ benchmark-parts = <Description for the --benchmark-parts Parameter of detectClon
 <parameter2 = Description for the –parameter2 Parameter of evaluateTool>
 ```
 
-The lines or values marked with '<' and '>' must be adapted according to the benchmark. The `[detectClones-…]` and `[evaluateTool-…]` sections determine the default values and descriptions of the parameters and configuration options for the `detectClones` and `evaluateTool` programs of the benchmark. 
-These must match the parameter identifiers of the implemented `detectClones` and `evaluateTool` programs.
+The lines or values marked with '<' and '>' must be adapted according to the benchmark. The `[detectClones-…]` and `[evaluateTool-…]` sections determine the default values and descriptions of the arguments and configuration options for the `detectClones` and `evaluateTool` programs of the benchmark. 
+These must match the option identifiers of the implemented `detectClones` and `evaluateTool` programs.  
+(See [the `ProjectCodeNet.benchmark` file](../blob/main/web-app/data/cloneDetection/benchmarks/ProjectCodeNet.benchmark) and the matching options of its [ `evaluateTool` program](../blob/main/benchmarks/project-codenet/commands/evaluateTool) for reference) 
 
 During the next access to the web interface, all configuration files will be read, and the new benchmark framework will be displayed on the "Run" page.
