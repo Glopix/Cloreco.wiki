@@ -113,7 +113,9 @@ This ensures that the container starts successfully and terminates successfully 
 ## 3. Add the image to the platform
 As the final step, the image of the benchmark framework must be added to the platform.  
 
-To do this, an appropriate benchmark configuration file must be created in the `benchmarks` directory. This directory is created as a mount point on your machine during the installation of the platform under `<installation directory>/data/cloneDetection/benchmarks/`. The `<installation directory>` corresponds to the directory where the `compose.yml` (or `docker-compose.yml`) file  was created during the installation.
+To do this, an appropriate benchmark configuration file must be created in the `benchmarks` directory.  
+This directory is created as a mount point on your machine during the installation of the platform at `<installation directory>/data/cloneDetection/benchmarks/`.  
+The `<installation directory>` corresponds to the directory where the `compose.yml` (or `docker-compose.yml`) file  was created during the installation.
 
 The benchmark framework configuration file to be created must have a `.benchmark` file suffix and the following structure:
 
