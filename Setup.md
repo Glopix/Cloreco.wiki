@@ -9,10 +9,9 @@
 - 50 GB free storage space (for images and run/result data)
  
 
-# 1. docker-compose.yml file
+# 1. docker compose file
 
-- Create a new Docker Compose file (`docker-compose.yml`).
-- Copy the following content into your `docker-compose.yml` file:  
+- Create a new Docker Compose file (`compose.yml`) with this content:
 
   ```
   services:
@@ -81,7 +80,7 @@ If you **want** to create new clone detector images via the web platform AND wan
   ```
   (This is also need if you want to access clone detector images from a private image/package registry.)
 
-- edit your `docker-compose.yml` file from step 1 and change this line:
+- edit your `compose.yml` file from step 1 and change this line:
   ```
   PUSH_CREATED_IMAGES_TO_CONTAINER_REGISTRY: False
   ```
@@ -89,7 +88,7 @@ If you **want** to create new clone detector images via the web platform AND wan
   ```
   PUSH_CREATED_IMAGES_TO_CONTAINER_REGISTRY: True
   ```
-- edit your `docker-compose.yml` file from step 1 and uncomment these lines:
+- edit your `compose.yml` file from step 1 and uncomment these lines:
   ```
       #env_file:
         # container registry credentials
@@ -104,7 +103,7 @@ If you **want** to create new clone detector images via the web platform AND wan
 
 
 # 3. Starting the Services
-- Open a terminal and navigate to the directory containing your `docker-compose.yml`.
+- Open a terminal and navigate to the directory containing your `compose.yml`.
 - Run the following command to start the services:  
 
   ```
