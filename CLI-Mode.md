@@ -53,7 +53,7 @@ Use the exact names of these templates when specifying them in the options. For 
 #### `--directory` option
 The directory specified by the `--directory` option, which contains configuration files for benchmarks and detector tools, must follow the same structure as a run directory. The contents of this directory will be copied into a new run directory and used for your newly started run.  
 
-The path **IN** the container need to be specified, so if your directory is at 'data/cloneDetection/myDir', you need to enter '/app/data/cloneDetection/myDir' This directory must be located somewhere below the mounted `data` directory. You need to prepend `/app/` to its path, as the `data` directory in your installation directory (where the Docker Compose file is stored) is mounted into the container at `/app/data/`.
+The path **IN** the container need to be specified, so if your directory is at `data/cloneDetection/myDir`, you need to enter `/app/data/cloneDetection/myDir`. This directory must be located somewhere below the mounted `data` directory. You need to prepend `/app/` to its path, as the `data` directory in your installation directory (where the Docker Compose file is stored) is mounted into the container at `/app/data/`.
 
 You can use `data/cloneDetection/CLI_run_template/` as a reference template. Alternatively, you can start a run via the web interface and copy the resulting run directory, or modify the configuration in a run directory from a past run and specify this as the `--directory` option.
 
