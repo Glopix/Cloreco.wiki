@@ -39,12 +39,12 @@ Note: You can find the container name by running `docker ps` and looking for the
 ### Options
 
 | Options                          | Description                                             | Required |
-|------------------|----------------------------------------------------------------------------------------------------------------------|-----------|
-| `command`        | The action to perform. Either `start` to initiate a run or `stop` to abort a run.                                    | Yes       |
-| `--benchmarks`   | Space-separated list of benchmarks to execute.                                                                       | Yes       |
-| `--detector-tools` | Space-separated list of clone detector tools to execute.                                                           | Yes       |
-| `--directory`    | The path to the directory containing configuration files for benchmarks and detector tools.                          | Yes       |
-| `--run-name`     | The name to assign to the run.                                                                                       | No, optional |
+|------------------|-------------------------------------------------------------------------------------------------|-----------|
+| `command`        | The action to perform. Either `start` to initiate a run or `stop` to abort a run.               | Yes       |
+| `--benchmarks`   | Space-separated list of benchmarks to execute.                                                  | Yes       |
+| `--detector-tools` | Space-separated list of clone detector tools to execute.                                      | Yes       |
+| `--directory`    | The path to the directory containing configuration files for benchmarks and detector tools.     | Yes       |
+| `--run-name`     | The name to assign to the run.                                                                  | No, optional |
 
 The benchmarks and clone detector tools must be available in your platform instance. This means that for each benchmark and clone detector tool, the corresponding template files need to exist in the `data/cloneDetection/cloneDetectorTools/workbench/` and `data/cloneDetection/benchmarks` directories, respectively.
 
