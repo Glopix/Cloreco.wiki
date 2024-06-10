@@ -42,7 +42,7 @@ Note: You can find the container name by running `docker ps` and looking for the
 | `command`        | The action to perform. Either `start` to initiate a run or `stop` to abort a run.               | Yes       |
 | `--benchmarks`   | Space-separated list of benchmarks to execute.                                                  | Yes       |
 | `--detector-tools` | Space-separated list of clone detector tools to execute.                                      | Yes       |
-| `--directory`    | The path to the directory containing configuration files for benchmarks and detector tools.     | Yes       |
+| `--directory`    | The path to the directory containing configuration files for benchmarks and detector tools. Please see the notes below.     | Yes       |
 | `--run-name`     | The name to assign to the run.                                                                  | No, optional |
 
 #### `--benchmarks` and `--detector-tools` option
@@ -52,6 +52,7 @@ Use the exact names of these templates when specifying them in the options. For 
 
 #### `--directory` option
 The directory specified by the `--directory` option, which contains configuration files for benchmarks and detector tools, must follow the same structure as a run directory. The contents of this directory will be copied into a new run directory and used for your newly started run.
+This directory needs to exist somewhere below the mounted `data` directory. You need to prepend `/app/` to its path, as the `data` directory in your installation directory (where the Docker Compose file is stored) is mounted into the container at `/app/data/`.
 
 You can use `data/cloneDetection/CLI_run_template/` as a reference template. Alternatively, you can start a run via the web interface and copy the resulting run directory, or modify the configuration in a run directory from a past run and specify this as the `--directory` option.
 
