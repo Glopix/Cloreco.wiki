@@ -1,6 +1,64 @@
 # CLI Mode
-The platform also supports interaction through a Command-Line Interface (CLI), allowing you to start and abort runs.  
+The platform also supports interaction through a Command-Line Interface (CLI), allowing users to start or stop a run by specifying benchmarks and detector tools, and ensures the necessary configuration files are in place before executing the run. 
 While the web interface is the recommended method of interaction, the CLI offers alternative for advanced users, though it comes with reduced functionality.
 
 Please note that the CLI mode has fewer input checks and may be more prone to errors.  
 It requires you to manually edit the configuration files for each clone detector tool and benchmark before initiating a run via the CLI.
+
+## Prerequisites
+
+Ensure you have the Cloreco platform [up and running](https://github.com/Glopix/Cloreco/wiki/Setup) without errors.
+Start a run via the web interface to make sure.
+
+All containers/services from the [docker compse file](https://github.com/Glopix/Cloreco/wiki/Setup#1-docker-compose-file) need to be executed.
+
+# Usage
+To use this script, you can execute it with the following commands and options from your CLI.
+
+## Starting a Run
+
+```bash
+docker exec <docker container name> ./cli.py start \ 
+ --benchmarks <benchmark1> [<benchmark2> ...] \
+ --detector-tools <tool1> [<tool2> ...] \
+ --directory <path/to/configuration> \
+ [--run-name <RunName>]
+```
+
+Example:  
+(if the container is named 'cloreco-web-1')
+```bash
+docker exec cloreco-web-1 ./cli.py start \ 
+ --benchmarks BigCloneEval \
+ --detector-tools StoneDetector NiCad \
+ --directory data/cloneDetection/CLI_run_template/ \
+  --run-name myRun2 \
+```
+Note: You can find the container name by running `docker ps` and looking for the container associated with the image "ghcr.io/glopix/cloreco/cloreco-frontend".
+
+### Options
+
+| Options         | Description                                                                                                          | Required |
+|------------------|----------------------------------------------------------------------------------------------------------------------|-----------|
+| `command`        | The action to perform. Either `start` to initiate a run or `stop` to abort a run.                                    | Yes       |
+| `--benchmarks`   | Space-separated list of benchmarks to execute.                                                                       | Yes       |
+| `--detector-tools` | Space-separated list of clone detector tools to execute.                                                           | Yes       |
+| `--directory`    | The path to the directory containing configuration files for benchmarks and detector tools.                          | Yes       |
+| `--run-name`     | The name to assign to the run.                                                                                       | No, optional |
+
+The benchmarks and clone detector tools must be available in your platform instance. This means that for each benchmark and clone detector tool, the corresponding template files need to exist in the `data/cloneDetection/cloneDetectorTools/workbench/` and `data/cloneDetection/benchmarks` directories, respectively.
+
+Use the exact names of these templates when specifying them in the options. For example, to run the clone detector defined in the `data/cloneDetection/cloneDetectorTools/workbench/Sourcerer-CC.cfg.web.template` file, you should use `--detector-tools Sourcerer-CC`.
+
+
+## Stopping a Run
+
+```bash
+docker exec <docker container name> ./cli.py stop
+```
+
+Example:  
+(if the container is named 'cloreco-web-1')
+```bash
+docker exec cloreco-web-1 ./cli.py stop
+``` 
