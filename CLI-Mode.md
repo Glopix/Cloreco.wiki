@@ -13,7 +13,6 @@ Start a run via the web interface to make sure.
 All containers/services from the [docker compse file](https://github.com/Glopix/Cloreco/wiki/Setup#1-docker-compose-file) need to be executed.
 
 # Usage
-To use this script, you can execute it with the following commands and options from your CLI.
 
 ## Starting a Run
 
