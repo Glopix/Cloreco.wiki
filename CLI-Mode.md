@@ -1,8 +1,8 @@
 # CLI Mode
 The platform also supports interaction through a Command-Line Interface (CLI), allowing users to start or stop a run by specifying benchmarks and detector tools, and ensures the necessary configuration files are in place before executing the run. 
-While the web interface is the recommended method of interaction, the CLI offers alternative for advanced users, though it comes with reduced functionality.
 
-Please note that the CLI mode has fewer input checks and may be more prone to errors.  
+:warning: Please note:  
+As the web interface is the recommended and originally only intended method of interaction, the CLI mode has limited functionality. Additionally, the CLI mode has fewer input checks and may be more prone to errors.  
 It requires you to manually edit the configuration files for each clone detector tool and benchmark before initiating a run via the CLI.
 
 ## Prerequisites
