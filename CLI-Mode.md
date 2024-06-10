@@ -50,6 +50,10 @@ The benchmarks and clone detector tools must be available in your platform insta
 
 Use the exact names of these templates when specifying them in the options. For example, to run the clone detector defined in the `data/cloneDetection/cloneDetectorTools/workbench/Sourcerer-CC.cfg.web.template` file, you should use `--detector-tools Sourcerer-CC`.
 
+The directory specified by the `--directory` option, which contains configuration files for benchmarks and detector tools, must follow the same structure as a run directory. The contents of this directory will be copied into a new run directory and used for your newly started run.
+
+You can use `data/cloneDetection/CLI_run_template/` as a reference template. Alternatively, you can start a run via the web interface and copy the resulting run directory, or modify the configuration in a run directory from a past run and specify this as the `--directory` option.
+
 
 ## Stopping a Run
 
