@@ -9,4 +9,4 @@
 
 [[Add new benchmarks]]
 
-[[Advanced Usage: CLI Mode]]
+[[CLI Mode (Advanced Usage)]]
