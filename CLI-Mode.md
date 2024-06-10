@@ -38,7 +38,7 @@ Note: You can find the container name by running `docker ps` and looking for the
 
 ### Options
 
-| Options         | Description                                                                                                          | Required |
+| Options                     | Description                                                                                                          | Required |
 |------------------|----------------------------------------------------------------------------------------------------------------------|-----------|
 | `command`        | The action to perform. Either `start` to initiate a run or `stop` to abort a run.                                    | Yes       |
 | `--benchmarks`   | Space-separated list of benchmarks to execute.                                                                       | Yes       |
