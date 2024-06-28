@@ -17,21 +17,21 @@ All containers/services from the [docker compse file](https://github.com/Glopix/
 ## Starting a Run
 
 ```bash
-docker exec <docker container name> ./cli.py start \ 
- --benchmarks <benchmark1> [<benchmark2> ...] \
- --detector-tools <tool1> [<tool2> ...] \
- --directory <path/to/configuration> \
+docker exec <docker container name> ./cli.py start   \ 
+ --benchmarks <benchmark1> [<benchmark2> ...]        \
+ --detector-tools <tool1> [<tool2> ...]              \
+ --directory <path/to/configuration>                 \
  [--run-name <RunName>]
 ```
 
 Example:  
 (if the container is named 'cloreco-web-1')
 ```bash
-docker exec cloreco-web-1 ./cli.py start \ 
- --benchmarks BigCloneEval \
- --detector-tools StoneDetector NiCad \
- --directory /app/data/cloneDetection/CLI_run_template/ \
- --run-name myRun2 \
+docker exec cloreco-web-1 ./cli.py start                 \ 
+ --benchmarks BigCloneEval                               \
+ --detector-tools StoneDetector NiCad                    \
+ --directory /app/data/cloneDetection/CLI_run_template/  \
+ --run-name myRun2
 ```
 Note: You can find the container name by running `docker ps` and looking for the container associated with the image "ghcr.io/glopix/cloreco/cloreco-frontend".
 
