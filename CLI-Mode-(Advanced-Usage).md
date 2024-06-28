@@ -30,7 +30,7 @@ Example:
 docker exec cloreco-web-1 ./cli.py start \ 
  --benchmarks BigCloneEval \
  --detector-tools StoneDetector NiCad \
- --directory data/cloneDetection/CLI_run_template/ \
+ --directory /app/data/cloneDetection/CLI_run_template/ \
  --run-name myRun2 \
 ```
 Note: You can find the container name by running `docker ps` and looking for the container associated with the image "ghcr.io/glopix/cloreco/cloreco-frontend".
