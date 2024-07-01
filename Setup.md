@@ -6,7 +6,8 @@
 - Ensure you have the necessary permissions to run Docker and Docker Compose.
 ## Hardware (minimum)
 - 16 GB RAM
-- 50 GB free storage space (for images and run/result data)
+- 100 GB free storage space for images and run/result data  
+  It is better to dimension generously, as e.g. the Deckard clone detector alone can generate a result file of over 80 GB with clone pairs while running on the BigCloneBench benchmark.
  
 
 # 1. docker compose file
