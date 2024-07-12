@@ -54,9 +54,6 @@
       stop_grace_period: 30s
 
 
-  volumes:
-    cloneDetection-data:
-
   ```
 
 # 2. Environment Variables for image upload (optional)
