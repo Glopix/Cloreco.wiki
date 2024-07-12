@@ -53,7 +53,6 @@
       # give celery more time to abort the running task and remove the running containers at shutdown
       stop_grace_period: 30s
 
-
   ```
 
 # 2. Environment Variables for image upload (optional)
