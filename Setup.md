@@ -104,12 +104,12 @@ If you **want** to create new clone detector images via the web platform AND wan
 - Run the following command to start the services:  
 
   ```
-  docker-compose up
+  docker compose up
   ```
 - Wait a few seconds to check for errors.  
 If no errors are displayed, you can stop the service with 'Ctrl+C' and restart it in the background with the following command:  
   ```
-  docker-compose up -d
+  docker compose up -d
   ```
   This runs the services in detached mode, allowing them to run in the background.
 
