@@ -67,9 +67,9 @@ If you **want** to create new clone detector images via the web platform AND wan
  
   ```
   # base registry url
-  CONTAINER_REGISTRY_URL: git.example.com:5050
+  CONTAINER_REGISTRY_URL: git.example.com
   # registry url with repo
-  CONTAINER_REGISTRY_REPOSITORY: git.example.com:5050/myAccount/myRepo
+  CONTAINER_REGISTRY_REPOSITORY: git.example.com/myAccount/myRepo
 
   # login credentials for the container registry, where the container images are/will be stored
   CONTAINER_REGISTRY_LOGIN_USERNAME: myAccount
