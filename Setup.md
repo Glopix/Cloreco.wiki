@@ -40,10 +40,10 @@
         # run pull for all images of clone detector tools and benchmarks at startup? (default: true)
         UPDATE_IMAGES_ON_STARTUP: True
 
-        # push new images ( created via 'add new Tool' web page) to the container registry?
+        # push new images ( created via 'add new Tool' web page) to the container image registry?
         PUSH_CREATED_IMAGES_TO_CONTAINER_REGISTRY: False
       #env_file:
-        # container registry credentials
+        # container image  registry credentials
       #  - .env
       volumes:
       # data directory
@@ -62,11 +62,11 @@ If you do **not** want to create clone detector images via the web platform or i
 
   
 If you **want** to create new clone detector images via the web platform AND want to upload them:
-- Create a `.env` file for environment variables. This file contains sensitive information: the container registry credentials
+- Create a `.env` file for environment variables. This file contains sensitive information: the container image registry credentials
 - This file needs to contain the following keys:  
  
   ```
-  # base registry url
+  # image registry domain
   CONTAINER_REGISTRY_URL: git.example.com
   # registry url with repo
   CONTAINER_REGISTRY_REPOSITORY: git.example.com/myAccount/myRepo
@@ -88,13 +88,13 @@ If you **want** to create new clone detector images via the web platform AND wan
 - edit your `compose.yml` file from step 1 and uncomment these lines:
   ```
       #env_file:
-        # container registry credentials
+        # container image registry credentials
       #  - .env
   ```
   to  
   ```
       env_file:
-        # container registry credentials
+        # container image registry credentials
         - .env
   ```
 
